@@ -17,3 +17,14 @@ secrets.json
 *.pem
 *.p12
 *.pfx
+
+# Local build and test outputs
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+.netlify/
+out/
+*.tsbuildinfo
+next-env.d.ts
