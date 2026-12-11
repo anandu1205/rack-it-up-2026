@@ -1,0 +1,19 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+.envrc
+*.local
+
+# Credentials and private keys
+.aws/
+.ssh/
+secrets/
+credentials/
+credentials.json
+secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
