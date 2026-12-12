@@ -3,8 +3,9 @@ from secrets import token_hex
 import pytest
 from fastapi.testclient import TestClient
 
-from app import db
+from app import db, product
 from app.main import COOKIE, SOLVE_LOCK, app
+from app.planning import representative_plan
 
 ORIGIN = "https://frontend.test"
 SESSION = "/api/v1/demo/session"
@@ -60,7 +61,8 @@ def test_cookie_security_origin_csrf_and_session_isolation(session_store):
         assert first.post(SESSION, headers={"origin": ORIGIN}).json()["marker"] == a["marker"]
 
 
-def test_planner_requires_session_valid_budget_and_available_worker(session_store):
+def test_planner_requires_session_valid_budget_and_available_worker(session_store, monkeypatch):
+    monkeypatch.setattr(product, "plan", lambda _workspace, budget: representative_plan(budget))
     with TestClient(app, base_url=ORIGIN) as client:
         assert client.post(PLAN, json={"budgetPaise": 350_000}).status_code == 401
         session = client.post(SESSION, headers={"origin": ORIGIN}).json()

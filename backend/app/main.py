@@ -1,28 +1,29 @@
-"""Minimal deployment-only API for the KiranaIQ feasibility milestone."""
+"""KiranaIQ API for the synthetic MVP."""
 
 import hashlib
 import hmac
 import os
 import re
+from datetime import date
 from secrets import token_urlsafe
 from threading import Lock
 from typing import Annotated
 from urllib.parse import urlsplit
+from uuid import UUID
 
-from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator
 from sqlalchemy.exc import SQLAlchemyError
 
-from app import db
-from app.planning import representative_plan
+from app import db, product
 
 COOKIE = "kirana_probe_session"
 SESSION_TTL_SECONDS = 30 * 60
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{43}")
 SOLVE_LOCK = Lock()
-app = FastAPI(title="KiranaIQ deployment feasibility", version="0.1.0", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="KiranaIQ", version="0.2.0", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.middleware("http")
@@ -45,6 +46,11 @@ async def database_unavailable(_request: Request, _error: SQLAlchemyError) -> JS
 @app.exception_handler(db.SessionCapacityError)
 async def session_capacity(_request: Request, _error: db.SessionCapacityError) -> JSONResponse:
     return JSONResponse({"detail": "session_capacity"}, status_code=429, headers={"Retry-After": "60"})
+
+
+@app.exception_handler(product.ProductError)
+async def product_error(_request: Request, error: product.ProductError) -> JSONResponse:
+    return JSONResponse({"detail": error.code}, status_code=error.status)
 
 
 def trusted_origin() -> str | None:
@@ -162,11 +168,124 @@ class PlanRequest(BaseModel):
     budgetPaise: Annotated[int, Field(strict=True, ge=0, le=1_000_000)]
 
 
-@app.post("/api/v1/purchase-plans", dependencies=[Depends(require_csrf)])
-def purchase_plan(command: PlanRequest) -> dict:
+WriteWorkspace = Annotated[str, Depends(require_csrf)]
+OperationKey = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=100, pattern=r"^[A-Za-z0-9._:-]+$")]
+Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+Sku = Annotated[str, StringConstraints(min_length=1, max_length=48, pattern=r"^[a-z0-9-]+$")]
+Units = Annotated[int, Field(strict=True, ge=1, le=10_000)]
+Paise = Annotated[int, Field(strict=True, ge=0, le=1_000_000_000)]
+Version = Annotated[int, Field(strict=True, ge=1, le=1_000_000)]
+
+
+class Command(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class InvoiceLine(Command):
+    label: Label
+    quantity: Units
+    unitPricePaise: Paise
+    sku: Sku | None
+
+
+class InvoicePayload(Command):
+    supplier: Label
+    invoiceNumber: Label
+    invoiceDate: date
+    totalPaise: Paise
+    lines: Annotated[list[InvoiceLine], Field(min_length=1, max_length=10)]
+
+    @field_validator("invoiceDate", mode="before")
+    @classmethod
+    def iso_date(cls, value):
+        if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            raise ValueError("Expected an ISO date")
+        return value
+
+
+class InvoiceEdit(InvoicePayload):
+    expectedVersion: Version
+
+
+class InvoiceConfirmation(Command):
+    expectedVersion: Version
+
+
+class SaleLine(Command):
+    sku: Sku
+    quantity: Units
+
+
+class SaleCommand(Command):
+    lines: Annotated[list[SaleLine], Field(min_length=1, max_length=10)]
+
+
+@app.get("/api/v1/dashboard")
+def dashboard(session: Session) -> dict:
+    return product.dashboard(hash_token(session[0]))
+
+
+@app.get("/api/v1/invoice-sample")
+def invoice_sample(_session: Session) -> Response:
+    from app.ai_probe import synthetic_invoice_pdf
+
+    return Response(synthetic_invoice_pdf(), media_type="application/pdf",
+                    headers={"Content-Disposition": 'inline; filename="synthetic-invoice.pdf"'})
+
+
+@app.post("/api/v1/invoices")
+def create_invoice(_command: Command, workspace: WriteWorkspace,
+                   authorization: Annotated[str | None, Header()] = None) -> dict:
+    from app.ai_probe import synthetic_invoice_pdf
+    from app.invoice_ai import InvoiceAIError, extract_sample
+
+    token = None
+    if authorization is not None:
+        scheme, separator, token = authorization.partition(" ")
+        if scheme.lower() != "bearer" or not separator or not token:
+            raise HTTPException(401, "operator_unauthorized")
+    try:
+        source, extracted = extract_sample(token)
+    except InvoiceAIError as error:
+        raise HTTPException(error.status_code, error.code) from None
+    try:
+        payload = InvoicePayload.model_validate({
+            "supplier": extracted["supplier"], "invoiceNumber": extracted["invoice_number"],
+            "invoiceDate": extracted["invoice_date"], "totalPaise": extracted["total_paise"],
+            "lines": [{"label": line["label"], "quantity": line["quantity"],
+                       "unitPricePaise": line["unit_price_paise"], "sku": None} for line in extracted["lines"]],
+        }).model_dump(mode="json")
+    except (KeyError, TypeError, ValidationError):
+        raise HTTPException(502, "invalid_extraction") from None
+    return product.create_invoice(workspace, source, payload, hashlib.sha256(synthetic_invoice_pdf()).hexdigest())
+
+
+@app.get("/api/v1/invoices/{invoice_id}")
+def get_invoice(invoice_id: UUID, session: Session) -> dict:
+    return product.get_invoice(hash_token(session[0]), invoice_id)
+
+
+@app.patch("/api/v1/invoices/{invoice_id}")
+def edit_invoice(invoice_id: UUID, command: InvoiceEdit, workspace: WriteWorkspace) -> dict:
+    return product.edit_invoice(workspace, invoice_id, command.expectedVersion,
+                                command.model_dump(mode="json", exclude={"expectedVersion"}))
+
+
+@app.post("/api/v1/invoices/{invoice_id}/confirm")
+def confirm_invoice(invoice_id: UUID, command: InvoiceConfirmation, workspace: WriteWorkspace, key: OperationKey) -> dict:
+    return product.confirm_invoice(workspace, invoice_id, command.expectedVersion, key)
+
+
+@app.post("/api/v1/sales")
+def post_sale(command: SaleCommand, workspace: WriteWorkspace, key: OperationKey) -> dict:
+    return product.post_sale(workspace, [line.model_dump() for line in command.lines], key)
+
+
+@app.post("/api/v1/purchase-plans")
+def purchase_plan(command: PlanRequest, workspace: WriteWorkspace) -> dict:
     if not SOLVE_LOCK.acquire(blocking=False):
         raise HTTPException(429, "solver_busy", headers={"Retry-After": "3"})
     try:
-        return representative_plan(command.budgetPaise)
+        return product.plan(workspace, command.budgetPaise)
     finally:
         SOLVE_LOCK.release()

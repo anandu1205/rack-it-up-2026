@@ -44,11 +44,12 @@ def database_state() -> str:
         return "unconfigured"
     try:
         with runtime_engine().connect() as connection:
-            migrated = connection.scalar(
-                text("SELECT to_regclass('kirana_feasibility.sessions') IS NOT NULL")
-            )
+            tables = ("sessions", "products", "sales_coverage", "invoices", "stock_movements", "operation_keys")
+            migrated = all(connection.scalar(text("SELECT to_regclass(:name) IS NOT NULL"),
+                                             {"name": f"{SCHEMA}.{table}"}) for table in tables)
             if migrated:
-                connection.execute(text("SELECT token_hash FROM kirana_feasibility.sessions LIMIT 0"))
+                for table in tables:
+                    connection.execute(text(f"SELECT 1 FROM {SCHEMA}.{table} LIMIT 0"))
         return "ready" if migrated else "migration_required"
     except (ValueError, SQLAlchemyError):
         return "unavailable"

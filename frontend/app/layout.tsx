@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "KiranaIQ | Deployment feasibility",
-  description: "Synthetic-only connectivity and security checks for the KiranaIQ deployment.",
+  title: "KiranaIQ | Store intelligence",
+  description: "A synthetic kirana store for inventory, supplier invoices, and purchase planning.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
