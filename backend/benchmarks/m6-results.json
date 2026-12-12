@@ -1,0 +1,3036 @@
+{
+  "dataset": "KiranaIQ Milestone 6 synthetic planning matrix",
+  "schemaVersion": 1,
+  "summary": {
+    "cases": 40,
+    "wins": 8,
+    "ties": 32,
+    "losses": 0,
+    "meanDeltaPaise": 662.5,
+    "medianDeltaPaise": 0.0,
+    "relativeCases": 30,
+    "meanDeltaPercent": 4.9866234,
+    "medianDeltaPercent": 0.0,
+    "oracleMatches": 40,
+    "statuses": {
+      "OPTIMAL": 40
+    },
+    "localMedianSolverMs": 2.1745,
+    "totals": {
+      "cpSat": {
+        "spendPaise": 3694700,
+        "contributionPaise": 883100,
+        "coverageUnits": 615,
+        "totalUncoveredUnits": 1355
+      },
+      "greedy": {
+        "spendPaise": 3568100,
+        "contributionPaise": 856600,
+        "coverageUnits": 628,
+        "totalUncoveredUnits": 1342
+      }
+    }
+  },
+  "cases": [
+    {
+      "profile": "balanced",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 64,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 31.671,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 64,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "besan",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 64
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 64,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "besan",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 64,
+        "executionMs": 0.009
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.162
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "balanced",
+      "budgetTier": "tight",
+      "budgetPaise": 27000,
+      "totalGapUnits": 64,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.553,
+        "plan": {
+          "spendPaise": 24000,
+          "contributionPaise": 7600,
+          "uncoveredUnits": 56,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "besan",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 8,
+          "totalUncoveredUnits": 56
+        }
+      },
+      "greedy": {
+        "spendPaise": 24000,
+        "contributionPaise": 7600,
+        "uncoveredUnits": 56,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "besan",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 8,
+        "totalUncoveredUnits": 56,
+        "executionMs": 0.04
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 3,
+        "executionMs": 0.133
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "balanced",
+      "budgetTier": "reference",
+      "budgetPaise": 74000,
+      "totalGapUnits": 64,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 9.299,
+        "plan": {
+          "spendPaise": 72000,
+          "contributionPaise": 22000,
+          "uncoveredUnits": 44,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 2,
+              "coveredUnits": 12
+            },
+            {
+              "sku": "besan",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 20,
+          "totalUncoveredUnits": 44
+        }
+      },
+      "greedy": {
+        "spendPaise": 72000,
+        "contributionPaise": 22000,
+        "uncoveredUnits": 44,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 2,
+            "coveredUnits": 12
+          },
+          {
+            "sku": "besan",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 20,
+        "totalUncoveredUnits": 44,
+        "executionMs": 0.042
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 16,
+        "executionMs": 0.148
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "balanced",
+      "budgetTier": "stretch",
+      "budgetPaise": 132000,
+      "totalGapUnits": 64,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.508,
+        "plan": {
+          "spendPaise": 121600,
+          "contributionPaise": 35600,
+          "uncoveredUnits": 34,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "besan",
+              "packs": 2,
+              "coveredUnits": 16
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 30,
+          "totalUncoveredUnits": 34
+        }
+      },
+      "greedy": {
+        "spendPaise": 108800,
+        "contributionPaise": 32400,
+        "uncoveredUnits": 36,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 2,
+            "coveredUnits": 12
+          },
+          {
+            "sku": "besan",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 28,
+        "totalUncoveredUnits": 36,
+        "executionMs": 0.037
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 51,
+        "executionMs": 0.119
+      },
+      "contributionDeltaPaise": 3200,
+      "contributionDeltaPercent": 9.876543
+    },
+    {
+      "profile": "balanced",
+      "budgetTier": "ample",
+      "budgetPaise": 600000,
+      "totalGapUnits": 64,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.39,
+        "plan": {
+          "spendPaise": 307000,
+          "contributionPaise": 76250,
+          "uncoveredUnits": 0,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 3,
+              "coveredUnits": 17
+            },
+            {
+              "sku": "besan",
+              "packs": 2,
+              "coveredUnits": 16
+            },
+            {
+              "sku": "poha",
+              "packs": 2,
+              "coveredUnits": 15
+            },
+            {
+              "sku": "rice",
+              "packs": 3,
+              "coveredUnits": 16
+            }
+          ],
+          "coverageUnits": 64,
+          "totalUncoveredUnits": 0
+        }
+      },
+      "greedy": {
+        "spendPaise": 307000,
+        "contributionPaise": 76250,
+        "uncoveredUnits": 0,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 3,
+            "coveredUnits": 17
+          },
+          {
+            "sku": "besan",
+            "packs": 2,
+            "coveredUnits": 16
+          },
+          {
+            "sku": "poha",
+            "packs": 2,
+            "coveredUnits": 15
+          },
+          {
+            "sku": "rice",
+            "packs": 3,
+            "coveredUnits": 16
+          }
+        ],
+        "coverageUnits": 64,
+        "totalUncoveredUnits": 0,
+        "executionMs": 0.052
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 144,
+        "executionMs": 0.121
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "limited-supply",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 126,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.585,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 98,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "salt",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 126
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 98,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "salt",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 126,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.019
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "limited-supply",
+      "budgetTier": "tight",
+      "budgetPaise": 26000,
+      "totalGapUnits": 126,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.661,
+        "plan": {
+          "spendPaise": 24000,
+          "contributionPaise": 7200,
+          "uncoveredUnits": 92,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "salt",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 6,
+          "totalUncoveredUnits": 120
+        }
+      },
+      "greedy": {
+        "spendPaise": 24000,
+        "contributionPaise": 7200,
+        "uncoveredUnits": 92,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "salt",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 6,
+        "totalUncoveredUnits": 120,
+        "executionMs": 0.014
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 3,
+        "executionMs": 0.016
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "limited-supply",
+      "budgetTier": "reference",
+      "budgetPaise": 62000,
+      "totalGapUnits": 126,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.672,
+        "plan": {
+          "spendPaise": 60000,
+          "contributionPaise": 15000,
+          "uncoveredUnits": 68,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "salt",
+              "packs": 3,
+              "coveredUnits": 30
+            }
+          ],
+          "coverageUnits": 30,
+          "totalUncoveredUnits": 96
+        }
+      },
+      "greedy": {
+        "spendPaise": 44000,
+        "contributionPaise": 12200,
+        "uncoveredUnits": 82,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "salt",
+            "packs": 1,
+            "coveredUnits": 10
+          }
+        ],
+        "coverageUnits": 16,
+        "totalUncoveredUnits": 110,
+        "executionMs": 0.017
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 7,
+        "executionMs": 0.017
+      },
+      "contributionDeltaPaise": 2800,
+      "contributionDeltaPercent": 22.95082
+    },
+    {
+      "profile": "limited-supply",
+      "budgetTier": "stretch",
+      "budgetPaise": 105000,
+      "totalGapUnits": 126,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.666,
+        "plan": {
+          "spendPaise": 98000,
+          "contributionPaise": 25200,
+          "uncoveredUnits": 77,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "dal",
+              "packs": 1,
+              "coveredUnits": 5
+            },
+            {
+              "sku": "salt",
+              "packs": 1,
+              "coveredUnits": 10
+            }
+          ],
+          "coverageUnits": 21,
+          "totalUncoveredUnits": 105
+        }
+      },
+      "greedy": {
+        "spendPaise": 84000,
+        "contributionPaise": 22200,
+        "uncoveredUnits": 62,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "salt",
+            "packs": 3,
+            "coveredUnits": 30
+          }
+        ],
+        "coverageUnits": 36,
+        "totalUncoveredUnits": 90,
+        "executionMs": 0.022
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 13,
+        "executionMs": 0.017
+      },
+      "contributionDeltaPaise": 3000,
+      "contributionDeltaPercent": 13.513514
+    },
+    {
+      "profile": "limited-supply",
+      "budgetTier": "ample",
+      "budgetPaise": 450000,
+      "totalGapUnits": 126,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.674,
+        "plan": {
+          "spendPaise": 138000,
+          "contributionPaise": 35200,
+          "uncoveredUnits": 57,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "dal",
+              "packs": 1,
+              "coveredUnits": 5
+            },
+            {
+              "sku": "salt",
+              "packs": 3,
+              "coveredUnits": 30
+            }
+          ],
+          "coverageUnits": 41,
+          "totalUncoveredUnits": 85
+        }
+      },
+      "greedy": {
+        "spendPaise": 138000,
+        "contributionPaise": 35200,
+        "uncoveredUnits": 57,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "dal",
+            "packs": 1,
+            "coveredUnits": 5
+          },
+          {
+            "sku": "salt",
+            "packs": 3,
+            "coveredUnits": 30
+          }
+        ],
+        "coverageUnits": 41,
+        "totalUncoveredUnits": 85,
+        "executionMs": 0.023
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 16,
+        "executionMs": 0.017
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "high-stock",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 13,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.233,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 13,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 13
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 13,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 13,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.009
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "high-stock",
+      "budgetTier": "tight",
+      "budgetPaise": 30000,
+      "totalGapUnits": 13,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.185,
+        "plan": {
+          "spendPaise": 26400,
+          "contributionPaise": 6000,
+          "uncoveredUnits": 7,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 6,
+          "totalUncoveredUnits": 7
+        }
+      },
+      "greedy": {
+        "spendPaise": 26400,
+        "contributionPaise": 6000,
+        "uncoveredUnits": 7,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 6,
+        "totalUncoveredUnits": 7,
+        "executionMs": 0.009
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 2,
+        "executionMs": 0.009
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "high-stock",
+      "budgetTier": "reference",
+      "budgetPaise": 57000,
+      "totalGapUnits": 13,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.277,
+        "plan": {
+          "spendPaise": 48000,
+          "contributionPaise": 14400,
+          "uncoveredUnits": 7,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 6,
+          "totalUncoveredUnits": 7
+        }
+      },
+      "greedy": {
+        "spendPaise": 48000,
+        "contributionPaise": 14400,
+        "uncoveredUnits": 7,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "sugar",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 6,
+        "totalUncoveredUnits": 7,
+        "executionMs": 0.014
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 3,
+        "executionMs": 0.009
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "high-stock",
+      "budgetTier": "stretch",
+      "budgetPaise": 90000,
+      "totalGapUnits": 13,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.3,
+        "plan": {
+          "spendPaise": 74400,
+          "contributionPaise": 20400,
+          "uncoveredUnits": 1,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 12,
+          "totalUncoveredUnits": 1
+        }
+      },
+      "greedy": {
+        "spendPaise": 74400,
+        "contributionPaise": 20400,
+        "uncoveredUnits": 1,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 12,
+        "totalUncoveredUnits": 1,
+        "executionMs": 0.014
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 4,
+        "executionMs": 0.009
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "high-stock",
+      "budgetTier": "ample",
+      "budgetPaise": 420000,
+      "totalGapUnits": 13,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.864,
+        "plan": {
+          "spendPaise": 122400,
+          "contributionPaise": 22800,
+          "uncoveredUnits": 0,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 2,
+              "coveredUnits": 7
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 13,
+          "totalUncoveredUnits": 0
+        }
+      },
+      "greedy": {
+        "spendPaise": 122400,
+        "contributionPaise": 22800,
+        "uncoveredUnits": 0,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 2,
+            "coveredUnits": 7
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 13,
+        "totalUncoveredUnits": 0,
+        "executionMs": 0.023
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 6,
+        "executionMs": 0.011
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "uneven-spend",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 51,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.286,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 51,
+          "lines": [
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "ghee",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "salt",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 51
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 51,
+        "lines": [
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "ghee",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "salt",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 51,
+        "executionMs": 0.005
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.122
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "uneven-spend",
+      "budgetTier": "tight",
+      "budgetPaise": 24000,
+      "totalGapUnits": 51,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.729,
+        "plan": {
+          "spendPaise": 24000,
+          "contributionPaise": 7600,
+          "uncoveredUnits": 43,
+          "lines": [
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "ghee",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "salt",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 8,
+          "totalUncoveredUnits": 43
+        }
+      },
+      "greedy": {
+        "spendPaise": 24000,
+        "contributionPaise": 7600,
+        "uncoveredUnits": 43,
+        "lines": [
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "ghee",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "salt",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 8,
+        "totalUncoveredUnits": 43,
+        "executionMs": 0.024
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 3,
+        "executionMs": 0.122
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "uneven-spend",
+      "budgetTier": "reference",
+      "budgetPaise": 110000,
+      "totalGapUnits": 51,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.098,
+        "plan": {
+          "spendPaise": 108000,
+          "contributionPaise": 26000,
+          "uncoveredUnits": 41,
+          "lines": [
+            {
+              "sku": "dal",
+              "packs": 2,
+              "coveredUnits": 10
+            },
+            {
+              "sku": "ghee",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "salt",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 10,
+          "totalUncoveredUnits": 41
+        }
+      },
+      "greedy": {
+        "spendPaise": 88000,
+        "contributionPaise": 19500,
+        "uncoveredUnits": 21,
+        "lines": [
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "ghee",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 2,
+            "coveredUnits": 10
+          },
+          {
+            "sku": "salt",
+            "packs": 2,
+            "coveredUnits": 20
+          }
+        ],
+        "coverageUnits": 30,
+        "totalUncoveredUnits": 21,
+        "executionMs": 0.031
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 17,
+        "executionMs": 0.117
+      },
+      "contributionDeltaPaise": 6500,
+      "contributionDeltaPercent": 33.333333
+    },
+    {
+      "profile": "uneven-spend",
+      "budgetTier": "stretch",
+      "budgetPaise": 178000,
+      "totalGapUnits": 51,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.544,
+        "plan": {
+          "spendPaise": 172000,
+          "contributionPaise": 43600,
+          "uncoveredUnits": 13,
+          "lines": [
+            {
+              "sku": "dal",
+              "packs": 2,
+              "coveredUnits": 10
+            },
+            {
+              "sku": "ghee",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "salt",
+              "packs": 2,
+              "coveredUnits": 20
+            }
+          ],
+          "coverageUnits": 38,
+          "totalUncoveredUnits": 13
+        }
+      },
+      "greedy": {
+        "spendPaise": 172000,
+        "contributionPaise": 43600,
+        "uncoveredUnits": 13,
+        "lines": [
+          {
+            "sku": "dal",
+            "packs": 2,
+            "coveredUnits": 10
+          },
+          {
+            "sku": "ghee",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "salt",
+            "packs": 2,
+            "coveredUnits": 20
+          }
+        ],
+        "coverageUnits": 38,
+        "totalUncoveredUnits": 13,
+        "executionMs": 0.055
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 37,
+        "executionMs": 0.119
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "uneven-spend",
+      "budgetTier": "ample",
+      "budgetPaise": 700000,
+      "totalGapUnits": 51,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.02,
+        "plan": {
+          "spendPaise": 562000,
+          "contributionPaise": 91200,
+          "uncoveredUnits": 0,
+          "lines": [
+            {
+              "sku": "dal",
+              "packs": 3,
+              "coveredUnits": 12
+            },
+            {
+              "sku": "ghee",
+              "packs": 3,
+              "coveredUnits": 9
+            },
+            {
+              "sku": "poha",
+              "packs": 2,
+              "coveredUnits": 10
+            },
+            {
+              "sku": "salt",
+              "packs": 2,
+              "coveredUnits": 20
+            }
+          ],
+          "coverageUnits": 51,
+          "totalUncoveredUnits": 0
+        }
+      },
+      "greedy": {
+        "spendPaise": 562000,
+        "contributionPaise": 91200,
+        "uncoveredUnits": 0,
+        "lines": [
+          {
+            "sku": "dal",
+            "packs": 3,
+            "coveredUnits": 12
+          },
+          {
+            "sku": "ghee",
+            "packs": 3,
+            "coveredUnits": 9
+          },
+          {
+            "sku": "poha",
+            "packs": 2,
+            "coveredUnits": 10
+          },
+          {
+            "sku": "salt",
+            "packs": 2,
+            "coveredUnits": 20
+          }
+        ],
+        "coverageUnits": 51,
+        "totalUncoveredUnits": 0,
+        "executionMs": 0.054
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 144,
+        "executionMs": 0.131
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "equal-value",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 24,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.158,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 24,
+          "lines": [
+            {
+              "sku": "a-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "b-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "c-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 24
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 24,
+        "lines": [
+          {
+            "sku": "a-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "b-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "c-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 24,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.026
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "equal-value",
+      "budgetTier": "tight",
+      "budgetPaise": 25000,
+      "totalGapUnits": 24,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.177,
+        "plan": {
+          "spendPaise": 20000,
+          "contributionPaise": 9000,
+          "uncoveredUnits": 21,
+          "lines": [
+            {
+              "sku": "a-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "b-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "c-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "chai",
+              "packs": 1,
+              "coveredUnits": 3
+            }
+          ],
+          "coverageUnits": 3,
+          "totalUncoveredUnits": 21
+        }
+      },
+      "greedy": {
+        "spendPaise": 20000,
+        "contributionPaise": 9000,
+        "uncoveredUnits": 21,
+        "lines": [
+          {
+            "sku": "a-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "b-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "c-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "chai",
+            "packs": 1,
+            "coveredUnits": 3
+          }
+        ],
+        "coverageUnits": 3,
+        "totalUncoveredUnits": 21,
+        "executionMs": 0.021
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 5,
+        "executionMs": 0.025
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "equal-value",
+      "budgetTier": "reference",
+      "budgetPaise": 40000,
+      "totalGapUnits": 24,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.172,
+        "plan": {
+          "spendPaise": 40000,
+          "contributionPaise": 18000,
+          "uncoveredUnits": 18,
+          "lines": [
+            {
+              "sku": "a-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "b-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "c-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "chai",
+              "packs": 2,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 6,
+          "totalUncoveredUnits": 18
+        }
+      },
+      "greedy": {
+        "spendPaise": 40000,
+        "contributionPaise": 18000,
+        "uncoveredUnits": 18,
+        "lines": [
+          {
+            "sku": "a-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "b-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "c-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "chai",
+            "packs": 2,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 6,
+        "totalUncoveredUnits": 18,
+        "executionMs": 0.02
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 6,
+        "executionMs": 0.028
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "equal-value",
+      "budgetTier": "stretch",
+      "budgetPaise": 65000,
+      "totalGapUnits": 24,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.748,
+        "plan": {
+          "spendPaise": 62000,
+          "contributionPaise": 27000,
+          "uncoveredUnits": 12,
+          "lines": [
+            {
+              "sku": "a-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "b-rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "c-rice",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "chai",
+              "packs": 2,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 12,
+          "totalUncoveredUnits": 12
+        }
+      },
+      "greedy": {
+        "spendPaise": 62000,
+        "contributionPaise": 27000,
+        "uncoveredUnits": 12,
+        "lines": [
+          {
+            "sku": "a-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "b-rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "c-rice",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "chai",
+            "packs": 2,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 12,
+        "totalUncoveredUnits": 12,
+        "executionMs": 0.035
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 15,
+        "executionMs": 0.037
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "equal-value",
+      "budgetTier": "ample",
+      "budgetPaise": 360000,
+      "totalGapUnits": 24,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.727,
+        "plan": {
+          "spendPaise": 110000,
+          "contributionPaise": 45000,
+          "uncoveredUnits": 0,
+          "lines": [
+            {
+              "sku": "a-rice",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "b-rice",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "c-rice",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "chai",
+              "packs": 2,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 24,
+          "totalUncoveredUnits": 0
+        }
+      },
+      "greedy": {
+        "spendPaise": 110000,
+        "contributionPaise": 45000,
+        "uncoveredUnits": 0,
+        "lines": [
+          {
+            "sku": "a-rice",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "b-rice",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "c-rice",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "chai",
+            "packs": 2,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 24,
+        "totalUncoveredUnits": 0,
+        "executionMs": 0.037
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 24,
+        "executionMs": 0.035
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "partial-packs",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 15,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.536,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 15,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 15
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 15,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 15,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.027
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "partial-packs",
+      "budgetTier": "tight",
+      "budgetPaise": 14000,
+      "totalGapUnits": 15,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.227,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 15,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 15
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 15,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 15,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.025
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "partial-packs",
+      "budgetTier": "reference",
+      "budgetPaise": 55000,
+      "totalGapUnits": 15,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 4.521,
+        "plan": {
+          "spendPaise": 50400,
+          "contributionPaise": 11700,
+          "uncoveredUnits": 3,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 12,
+          "totalUncoveredUnits": 3
+        }
+      },
+      "greedy": {
+        "spendPaise": 50400,
+        "contributionPaise": 11700,
+        "uncoveredUnits": 3,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 12,
+        "totalUncoveredUnits": 3,
+        "executionMs": 0.031
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 9,
+        "executionMs": 0.027
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "partial-packs",
+      "budgetTier": "stretch",
+      "budgetPaise": 97000,
+      "totalGapUnits": 15,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.845,
+        "plan": {
+          "spendPaise": 88200,
+          "contributionPaise": 13000,
+          "uncoveredUnits": 2,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "rice",
+              "packs": 1,
+              "coveredUnits": 1
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 13,
+          "totalUncoveredUnits": 2
+        }
+      },
+      "greedy": {
+        "spendPaise": 74400,
+        "contributionPaise": 12900,
+        "uncoveredUnits": 2,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 1
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 13,
+        "totalUncoveredUnits": 2,
+        "executionMs": 0.031
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 19,
+        "executionMs": 0.027
+      },
+      "contributionDeltaPaise": 100,
+      "contributionDeltaPercent": 0.775194
+    },
+    {
+      "profile": "partial-packs",
+      "budgetTier": "ample",
+      "budgetPaise": 400000,
+      "totalGapUnits": 15,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.089,
+        "plan": {
+          "spendPaise": 138600,
+          "contributionPaise": 15200,
+          "uncoveredUnits": 0,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 1
+            },
+            {
+              "sku": "poha",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "rice",
+              "packs": 1,
+              "coveredUnits": 1
+            },
+            {
+              "sku": "sugar",
+              "packs": 2,
+              "coveredUnits": 7
+            }
+          ],
+          "coverageUnits": 15,
+          "totalUncoveredUnits": 0
+        }
+      },
+      "greedy": {
+        "spendPaise": 138600,
+        "contributionPaise": 15200,
+        "uncoveredUnits": 0,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 1
+          },
+          {
+            "sku": "poha",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "rice",
+            "packs": 1,
+            "coveredUnits": 1
+          },
+          {
+            "sku": "sugar",
+            "packs": 2,
+            "coveredUnits": 7
+          }
+        ],
+        "coverageUnits": 15,
+        "totalUncoveredUnits": 0,
+        "executionMs": 0.037
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 24,
+        "executionMs": 0.027
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "skewed-forecast",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 55,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.915,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 55,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 55
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 55,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 55,
+        "executionMs": 0.004
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.041
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "skewed-forecast",
+      "budgetTier": "tight",
+      "budgetPaise": 19500,
+      "totalGapUnits": 55,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.697,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 55,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 55
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 55,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 55,
+        "executionMs": 0.003
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.041
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "skewed-forecast",
+      "budgetTier": "reference",
+      "budgetPaise": 64000,
+      "totalGapUnits": 55,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.791,
+        "plan": {
+          "spendPaise": 54000,
+          "contributionPaise": 13000,
+          "uncoveredUnits": 50,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 1,
+              "coveredUnits": 5
+            },
+            {
+              "sku": "rice",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 5,
+          "totalUncoveredUnits": 50
+        }
+      },
+      "greedy": {
+        "spendPaise": 54000,
+        "contributionPaise": 13000,
+        "uncoveredUnits": 50,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 1,
+            "coveredUnits": 5
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 5,
+        "totalUncoveredUnits": 50,
+        "executionMs": 0.016
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 4,
+        "executionMs": 0.042
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "skewed-forecast",
+      "budgetTier": "stretch",
+      "budgetPaise": 145000,
+      "totalGapUnits": 55,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.233,
+        "plan": {
+          "spendPaise": 131800,
+          "contributionPaise": 30400,
+          "uncoveredUnits": 38,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 1,
+              "coveredUnits": 5
+            },
+            {
+              "sku": "rice",
+              "packs": 2,
+              "coveredUnits": 12
+            }
+          ],
+          "coverageUnits": 17,
+          "totalUncoveredUnits": 38
+        }
+      },
+      "greedy": {
+        "spendPaise": 108000,
+        "contributionPaise": 26000,
+        "uncoveredUnits": 45,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 2,
+            "coveredUnits": 10
+          },
+          {
+            "sku": "rice",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 10,
+        "totalUncoveredUnits": 45,
+        "executionMs": 0.026
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 13,
+        "executionMs": 0.045
+      },
+      "contributionDeltaPaise": 4400,
+      "contributionDeltaPercent": 16.923077
+    },
+    {
+      "profile": "skewed-forecast",
+      "budgetTier": "ample",
+      "budgetPaise": 700000,
+      "totalGapUnits": 55,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 1.962,
+        "plan": {
+          "spendPaise": 443400,
+          "contributionPaise": 88200,
+          "uncoveredUnits": 5,
+          "lines": [
+            {
+              "sku": "chai",
+              "packs": 1,
+              "coveredUnits": 2
+            },
+            {
+              "sku": "dal",
+              "packs": 3,
+              "coveredUnits": 12
+            },
+            {
+              "sku": "rice",
+              "packs": 6,
+              "coveredUnits": 36
+            }
+          ],
+          "coverageUnits": 50,
+          "totalUncoveredUnits": 5
+        }
+      },
+      "greedy": {
+        "spendPaise": 443400,
+        "contributionPaise": 88200,
+        "uncoveredUnits": 5,
+        "lines": [
+          {
+            "sku": "chai",
+            "packs": 1,
+            "coveredUnits": 2
+          },
+          {
+            "sku": "dal",
+            "packs": 3,
+            "coveredUnits": 12
+          },
+          {
+            "sku": "rice",
+            "packs": 6,
+            "coveredUnits": 36
+          }
+        ],
+        "coverageUnits": 50,
+        "totalUncoveredUnits": 5,
+        "executionMs": 0.054
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 56,
+        "executionMs": 0.048
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "staples-varied",
+      "budgetTier": "zero",
+      "budgetPaise": 0,
+      "totalGapUnits": 46,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.107,
+        "plan": {
+          "spendPaise": 0,
+          "contributionPaise": 0,
+          "uncoveredUnits": 46,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "besan",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 0,
+          "totalUncoveredUnits": 46
+        }
+      },
+      "greedy": {
+        "spendPaise": 0,
+        "contributionPaise": 0,
+        "uncoveredUnits": 46,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "besan",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 0,
+            "coveredUnits": 0
+          }
+        ],
+        "coverageUnits": 0,
+        "totalUncoveredUnits": 46,
+        "executionMs": 0.008
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 1,
+        "executionMs": 0.06
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": null
+    },
+    {
+      "profile": "staples-varied",
+      "budgetTier": "tight",
+      "budgetPaise": 41000,
+      "totalGapUnits": 46,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 2.17,
+        "plan": {
+          "spendPaise": 38500,
+          "contributionPaise": 10800,
+          "uncoveredUnits": 38,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "besan",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 0,
+              "coveredUnits": 0
+            }
+          ],
+          "coverageUnits": 8,
+          "totalUncoveredUnits": 38
+        }
+      },
+      "greedy": {
+        "spendPaise": 24800,
+        "contributionPaise": 7500,
+        "uncoveredUnits": 40,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "besan",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 6,
+        "totalUncoveredUnits": 40,
+        "executionMs": 0.017
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 4,
+        "executionMs": 0.06
+      },
+      "contributionDeltaPaise": 3300,
+      "contributionDeltaPercent": 44.0
+    },
+    {
+      "profile": "staples-varied",
+      "budgetTier": "reference",
+      "budgetPaise": 86500,
+      "totalGapUnits": 46,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.57,
+        "plan": {
+          "spendPaise": 85400,
+          "contributionPaise": 24900,
+          "uncoveredUnits": 26,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "besan",
+              "packs": 1,
+              "coveredUnits": 8
+            },
+            {
+              "sku": "dal",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 20,
+          "totalUncoveredUnits": 26
+        }
+      },
+      "greedy": {
+        "spendPaise": 85400,
+        "contributionPaise": 24900,
+        "uncoveredUnits": 26,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "besan",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "dal",
+            "packs": 0,
+            "coveredUnits": 0
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 20,
+        "totalUncoveredUnits": 26,
+        "executionMs": 0.035
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 14,
+        "executionMs": 0.082
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    },
+    {
+      "profile": "staples-varied",
+      "budgetTier": "stretch",
+      "budgetPaise": 151000,
+      "totalGapUnits": 46,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 4.27,
+        "plan": {
+          "spendPaise": 148900,
+          "contributionPaise": 42100,
+          "uncoveredUnits": 24,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "besan",
+              "packs": 0,
+              "coveredUnits": 0
+            },
+            {
+              "sku": "dal",
+              "packs": 2,
+              "coveredUnits": 10
+            },
+            {
+              "sku": "sugar",
+              "packs": 1,
+              "coveredUnits": 6
+            }
+          ],
+          "coverageUnits": 22,
+          "totalUncoveredUnits": 24
+        }
+      },
+      "greedy": {
+        "spendPaise": 136400,
+        "contributionPaise": 38900,
+        "uncoveredUnits": 21,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "besan",
+            "packs": 1,
+            "coveredUnits": 8
+          },
+          {
+            "sku": "dal",
+            "packs": 1,
+            "coveredUnits": 5
+          },
+          {
+            "sku": "sugar",
+            "packs": 1,
+            "coveredUnits": 6
+          }
+        ],
+        "coverageUnits": 25,
+        "totalUncoveredUnits": 21,
+        "executionMs": 0.068
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 36,
+        "executionMs": 0.081
+      },
+      "contributionDeltaPaise": 3200,
+      "contributionDeltaPercent": 8.226221
+    },
+    {
+      "profile": "staples-varied",
+      "budgetTier": "ample",
+      "budgetPaise": 550000,
+      "totalGapUnits": 46,
+      "solver": {
+        "status": "OPTIMAL",
+        "primaryStatus": "OPTIMAL",
+        "tieBreakStatus": "OPTIMAL",
+        "primaryOptimal": true,
+        "tieBreakComplete": true,
+        "solverMs": 3.047,
+        "plan": {
+          "spendPaise": 301700,
+          "contributionPaise": 78750,
+          "uncoveredUnits": 2,
+          "lines": [
+            {
+              "sku": "atta",
+              "packs": 1,
+              "coveredUnits": 6
+            },
+            {
+              "sku": "besan",
+              "packs": 2,
+              "coveredUnits": 14
+            },
+            {
+              "sku": "dal",
+              "packs": 3,
+              "coveredUnits": 15
+            },
+            {
+              "sku": "sugar",
+              "packs": 2,
+              "coveredUnits": 9
+            }
+          ],
+          "coverageUnits": 44,
+          "totalUncoveredUnits": 2
+        }
+      },
+      "greedy": {
+        "spendPaise": 301700,
+        "contributionPaise": 78750,
+        "uncoveredUnits": 2,
+        "lines": [
+          {
+            "sku": "atta",
+            "packs": 1,
+            "coveredUnits": 6
+          },
+          {
+            "sku": "besan",
+            "packs": 2,
+            "coveredUnits": 14
+          },
+          {
+            "sku": "dal",
+            "packs": 3,
+            "coveredUnits": 15
+          },
+          {
+            "sku": "sugar",
+            "packs": 2,
+            "coveredUnits": 9
+          }
+        ],
+        "coverageUnits": 44,
+        "totalUncoveredUnits": 2,
+        "executionMs": 0.055
+      },
+      "oracle": {
+        "match": true,
+        "feasibleCombinations": 72,
+        "executionMs": 0.077
+      },
+      "contributionDeltaPaise": 0,
+      "contributionDeltaPercent": 0.0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "dataset": "KiranaIQ Milestone 6 synthetic planning matrix",
+  "synthetic": true,
+  "columns": ["sku", "forecastUnits", "onHand", "packUnits", "packCostPaise", "marginPaisePerUnit", "supplierCap"],
+  "budgetTiers": ["zero", "tight", "reference", "stretch", "ample"],
+  "profiles": [
+    {
+      "id": "balanced",
+      "description": "Similar demand gaps with different supplier case sizes and costs",
+      "budgetPaise": [0, 27000, 74000, 132000, 600000],
+      "offers": [["atta", 22, 5, 6, 24000, 1200, 4], ["besan", 20, 4, 8, 36800, 1300, 3], ["poha", 19, 4, 8, 24000, 950, 3], ["rice", 21, 5, 6, 37800, 1300, 4]]
+    },
+    {
+      "id": "limited-supply",
+      "description": "One unavailable offer and hard caps on high-demand products",
+      "budgetPaise": [0, 26000, 62000, 105000, 450000],
+      "offers": [["atta", 37, 2, 6, 24000, 1200, 1], ["dal", 23, 3, 5, 54000, 2600, 1], ["oil", 30, 2, 6, 68400, 2000, 0], ["salt", 46, 3, 10, 20000, 500, 3]]
+    },
+    {
+      "id": "high-stock",
+      "description": "Two offers need no replenishment after deducting existing stock",
+      "budgetPaise": [0, 30000, 57000, 90000, 420000],
+      "offers": [["besan", 12, 12, 8, 36800, 1300, 3], ["chai", 17, 10, 6, 48000, 2400, 3], ["salt", 14, 20, 10, 20000, 500, 2], ["sugar", 19, 13, 6, 26400, 1000, 2]]
+    },
+    {
+      "id": "uneven-spend",
+      "description": "Expensive packs compete with smaller packs under a hard budget",
+      "budgetPaise": [0, 24000, 110000, 178000, 700000],
+      "offers": [["dal", 13, 1, 5, 54000, 2600, 4], ["ghee", 11, 2, 4, 104000, 4500, 3], ["poha", 11, 1, 8, 24000, 950, 2], ["salt", 24, 4, 10, 20000, 500, 2]]
+    },
+    {
+      "id": "equal-value",
+      "description": "Equal contribution can require lower-spend and stable SKU tie-breaking",
+      "budgetPaise": [0, 25000, 40000, 65000, 360000],
+      "offers": [["a-rice", 6, 0, 6, 24000, 1500, 2], ["b-rice", 6, 0, 6, 24000, 1500, 2], ["c-rice", 6, 0, 6, 22000, 1500, 2], ["chai", 6, 0, 3, 20000, 3000, 2]]
+    },
+    {
+      "id": "partial-packs",
+      "description": "Small remaining gaps and paid pack surplus make whole-pack choice important",
+      "budgetPaise": [0, 14000, 55000, 97000, 400000],
+      "offers": [["atta", 11, 10, 6, 24000, 1200, 3], ["poha", 21, 15, 8, 24000, 950, 3], ["rice", 8, 7, 6, 37800, 1300, 3], ["sugar", 17, 10, 6, 26400, 1000, 3]]
+    },
+    {
+      "id": "skewed-forecast",
+      "description": "One large forecast and several smaller or zero-demand forecasts",
+      "budgetPaise": [0, 19500, 64000, 145000, 700000],
+      "offers": [["chai", 3, 1, 6, 48000, 2400, 2], ["dal", 13, 1, 5, 54000, 2600, 3], ["oil", 0, 3, 6, 68400, 2000, 4], ["rice", 42, 1, 6, 38900, 1450, 6]]
+    },
+    {
+      "id": "staples-varied",
+      "description": "Mixed stock, pack discounts, margins and supplier limits",
+      "budgetPaise": [0, 41000, 86500, 151000, 550000],
+      "offers": [["atta", 16, 8, 6, 22100, 1100, 1], ["besan", 27, 13, 8, 38500, 1350, 2], ["dal", 19, 4, 5, 51000, 2800, 3], ["sugar", 15, 6, 6, 24800, 1250, 4]]
+    }
+  ]
+}

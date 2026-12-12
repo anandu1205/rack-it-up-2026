@@ -1,0 +1,40 @@
+{
+  "mode": "cold",
+  "startedAtUtc": "2026-12-12T11:21:03.566056+00:00",
+  "revision": "1720419a617db2747a0bed21ece7cfb0ff7945ca",
+  "coldMarker": true,
+  "robotsHttpStatus": 200,
+  "robotsRequestMs": 261.537,
+  "attempts": [
+    {
+      "httpStatus": null,
+      "requestMs": 8057.552,
+      "sinceTriggerMs": 8057.684,
+      "ready": false,
+      "category": "TimeoutError"
+    },
+    {
+      "httpStatus": null,
+      "requestMs": 8085.664,
+      "sinceTriggerMs": 20144.143,
+      "ready": false,
+      "category": "TimeoutError"
+    },
+    {
+      "httpStatus": null,
+      "requestMs": 8110.674,
+      "sinceTriggerMs": 32255.52,
+      "ready": false,
+      "category": "TimeoutError"
+    },
+    {
+      "httpStatus": 200,
+      "requestMs": 1200.49,
+      "sinceTriggerMs": 37456.894,
+      "ready": true,
+      "category": null
+    }
+  ],
+  "ready": true,
+  "triggerToReadyMs": 37456.894
+}

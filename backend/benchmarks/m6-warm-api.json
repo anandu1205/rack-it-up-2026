@@ -1,0 +1,364 @@
+{
+  "mode": "warm",
+  "startedAtUtc": "2026-12-12T11:21:55.987724+00:00",
+  "revision": "1720419a617db2747a0bed21ece7cfb0ff7945ca",
+  "budgetPaise": 100000,
+  "warmup": {
+    "httpStatus": 200,
+    "roundTripMs": 2261.946,
+    "solverMs": 159.478,
+    "pipelineMs": 1331.293,
+    "status": "OPTIMAL",
+    "primaryOptimal": true,
+    "tieBreakComplete": true,
+    "spendPaise": 96000,
+    "contributionPaise": 30000
+  },
+  "requestCount": 30,
+  "httpSuccessCount": 30,
+  "httpFailureCount": 0,
+  "validPlanCount": 30,
+  "statuses": {
+    "OPTIMAL": 30
+  },
+  "roundTripMs": {
+    "p50": 1181.425,
+    "p95": 1499.711
+  },
+  "solverMs": {
+    "p50": 54.120999999999995,
+    "p95": 93.722
+  },
+  "attempts": [
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1407.821,
+      "solverMs": 89.244,
+      "pipelineMs": 674.473,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1099.292,
+      "solverMs": 43.072,
+      "pipelineMs": 623.356,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1090.714,
+      "solverMs": 50.469,
+      "pipelineMs": 640.611,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1402.115,
+      "solverMs": 94.679,
+      "pipelineMs": 668.73,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1399.761,
+      "solverMs": 12.9,
+      "pipelineMs": 581.791,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1100.03,
+      "solverMs": 54.634,
+      "pipelineMs": 631.935,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1293.313,
+      "solverMs": 26.538,
+      "pipelineMs": 595.018,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1245.96,
+      "solverMs": 93.722,
+      "pipelineMs": 681.651,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1462.878,
+      "solverMs": 32.285,
+      "pipelineMs": 607.235,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1146.544,
+      "solverMs": 28.756,
+      "pipelineMs": 602.512,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1211.123,
+      "solverMs": 14.007,
+      "pipelineMs": 587.307,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1335.053,
+      "solverMs": 57.103,
+      "pipelineMs": 627.541,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1099.052,
+      "solverMs": 73.277,
+      "pipelineMs": 642.242,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1302.729,
+      "solverMs": 44.707,
+      "pipelineMs": 615.64,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1100.872,
+      "solverMs": 54.611,
+      "pipelineMs": 628.236,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1109.931,
+      "solverMs": 67.714,
+      "pipelineMs": 642.781,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1387.839,
+      "solverMs": 93.648,
+      "pipelineMs": 669.916,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1108.052,
+      "solverMs": 51.082,
+      "pipelineMs": 627.111,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1499.711,
+      "solverMs": 77.012,
+      "pipelineMs": 652.416,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1185.559,
+      "solverMs": 51.565,
+      "pipelineMs": 625.729,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1122.161,
+      "solverMs": 50.55,
+      "pipelineMs": 623.426,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1082.322,
+      "solverMs": 29.387,
+      "pipelineMs": 624.107,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1103.698,
+      "solverMs": 61.515,
+      "pipelineMs": 630.747,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1103.17,
+      "solverMs": 53.631,
+      "pipelineMs": 622.686,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1400.407,
+      "solverMs": 85.802,
+      "pipelineMs": 666.938,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1097.53,
+      "solverMs": 29.823,
+      "pipelineMs": 601.376,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1225.901,
+      "solverMs": 65.956,
+      "pipelineMs": 640.907,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1171.594,
+      "solverMs": 75.089,
+      "pipelineMs": 646.479,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1177.291,
+      "solverMs": 28.027,
+      "pipelineMs": 601.188,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    },
+    {
+      "httpStatus": 200,
+      "roundTripMs": 1531.674,
+      "solverMs": 54.663,
+      "pipelineMs": 624.739,
+      "status": "OPTIMAL",
+      "primaryOptimal": true,
+      "tieBreakComplete": true,
+      "spendPaise": 96000,
+      "contributionPaise": 30000
+    }
+  ]
+}

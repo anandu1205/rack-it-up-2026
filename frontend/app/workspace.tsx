@@ -11,6 +11,9 @@ type Line = {label:string;quantity:number;unitPricePaise:number|null;sku:string|
 type Invoice = {id:string;version:number;status:string;source:string;supplier:string|null;invoiceNumber:string|null;invoiceDate:string|null;totalPaise:number|null;lines:Line[]};
 type Summary = {spendPaise:number;contributionPaise:number;uncoveredUnits:number;lines:{sku:string;packs:number;coveredUnits:number}[]};
 type Plan = {budgetPaise:number;status:string;primaryOptimal:boolean;tieBreakComplete:boolean;plan:Summary|null;greedyBaseline?:Summary};
+type BudgetPair = [number, number];
+type BudgetOutcome = {result: Plan} | {error: string; reconnect: boolean};
+type Comparison = {budgets: BudgetPair; outcomes?: [BudgetOutcome, BudgetOutcome]};
 
 const nav: {key:Page;label:string;icon:string}[] = [{key:"overview",label:"Overview",icon:"grid"},{key:"inventory",label:"Inventory",icon:"stock"},{key:"invoices",label:"Supplier invoices",icon:"invoice"},{key:"planner",label:"Purchase planner",icon:"planner"}];
 const paths: Record<string,string> = {shop:"M3 9h18l-2-5H5L3 9Zm1 0v3a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0V9M5 14v6h14v-6m-9 6v-4h4v4",grid:"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z",stock:"M3 7h18v13H3zM2 4h20v3H2zm7 7h6",invoice:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h4",planner:"M7 3v18m10-18v18M4 8h6m4 7h6",trend:"m3 17 6-6 4 4 7-8m-5 0h5v5",warn:"m12 3 10 17H2L12 3Zm0 6v4m0 4h.01",arrow:"M4 12h15m-6-6 6 6-6 6",check:"m5 12 4 4L19 6"};
@@ -119,18 +122,78 @@ function InvoicePage({store,draft,busy,saved,load,review,edit,confirm,open}:{sto
   </>;
 }
 
-function Planner({store,result,busy,solve}:{store:Store;result?:Plan;busy:boolean;solve:(budget:number)=>void}) {
+function PlanStatus({result}: {result: Plan}) {
+  const optimal = result.status === "OPTIMAL" && result.primaryOptimal && result.tieBreakComplete;
+  const label = optimal ? "Optimal" : result.status === "FEASIBLE" ? "Feasible · best found" :
+    result.status === "OPTIMAL" ? "Optimality unverified" : result.status.toLowerCase().replaceAll("_", " ");
+  return <Badge tone={optimal ? "mint" : "amber"}>{label}</Badge>;
+}
+
+function ComparisonCard({label, budget, outcome}: {label:string; budget:number; outcome:BudgetOutcome}) {
+  const result = "result" in outcome ? outcome.result : undefined;
+  const order = result && (result.status === "OPTIMAL" || result.status === "FEASIBLE") ? result.plan : null;
+  return <article className="comparison-card">
+    <header>
+      <h3>{label} <span>{money(budget)}</span></h3>
+      {result ? <PlanStatus result={result}/> : <Badge tone="amber">Request failed</Badge>}
+    </header>
+    {order ? <dl>
+      <div><dt>Spend</dt><dd>{money(order.spendPaise)}</dd></div>
+      <div><dt>Modeled contribution</dt><dd>{money(order.contributionPaise)}</dd></div>
+      <div><dt>Uncovered demand</dt><dd>{numberFormat.format(order.uncoveredUnits)} units</dd></div>
+      <div><dt>Budget remaining</dt><dd>{money(budget - order.spendPaise)}</dd></div>
+    </dl> : <p>{"error" in outcome ? outcome.error : "No purchase recommendation was returned for this budget."}</p>}
+  </article>;
+}
+
+function BudgetComparison({comparison, busy, compare, reconnect}: {comparison?:Comparison; busy:boolean; compare:(budgets:BudgetPair)=>void; reconnect:()=>void}) {
+  const [first, setFirst] = useState("1000");
+  const [second, setSecond] = useState("2000");
+  const [validation, setValidation] = useState(false);
+  const comparing = Boolean(comparison && !comparison.outcomes);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const budgets: BudgetPair = [paise(first), paise(second)];
+    const valid = budgets.every((amount) => Number.isSafeInteger(amount) && amount >= 0 && amount <= 1_000_000);
+    setValidation(!valid);
+    if (valid) compare(budgets);
+  }
+
+  return <section className="panel budget-comparison">
+    <PanelHead title="Compare two budgets" detail="See how two spending limits change the order and forecast shortfall."/>
+    <form onSubmit={submit} className="comparison-form">
+      <label>Budget A (₹)<input type="number" required min="0" max="10000" step=".01" value={first} disabled={busy} onChange={(event) => {setFirst(event.target.value);setValidation(false);}}/></label>
+      <label>Budget B (₹)<input type="number" required min="0" max="10000" step=".01" value={second} disabled={busy} onChange={(event) => {setSecond(event.target.value);setValidation(false);}}/></label>
+      <button type="submit" className="secondary" disabled={busy}>{comparing ? "Comparing budgets…" : "Compare budgets"}</button>
+    </form>
+    {validation && <p role="alert">Enter values from ₹0 to ₹10,000 with up to two decimal places.</p>}
+    {comparing && <p role="status">Calculating both purchase plans.</p>}
+    {comparison?.outcomes && <>
+      <div className="comparison-grid">
+        <ComparisonCard label="Budget A" budget={comparison.budgets[0]} outcome={comparison.outcomes[0]}/>
+        <ComparisonCard label="Budget B" budget={comparison.budgets[1]} outcome={comparison.outcomes[1]}/>
+      </div>
+      {comparison.outcomes.some((outcome) => "error" in outcome && outcome.reconnect) &&
+        <button className="text-button" type="button" disabled={busy} onClick={reconnect}>Reconnect</button>}
+      <p className="planner-note">Contribution and demand are projections based on synthetic sales.</p>
+    </>}
+  </section>;
+}
+
+function Planner({store,result,busy,solve,comparison,compare,reconnect}:{store:Store;result?:Plan;busy:boolean;solve:(budget:number)=>void;comparison?:Comparison;compare:(budgets:BudgetPair)=>void;reconnect:()=>void}) {
   const [budget,setBudget]=useState("1000");
   const order=result?.plan;
   function submit(event:FormEvent<HTMLFormElement>) {event.preventDefault();const amount=paise(budget);if(Number.isSafeInteger(amount)) solve(amount);}
   return <><Header title="Purchase planner" detail="Use your budget to cover forecast shortages with supplier packs."/>
     <section className="panel"><PanelHead title="Set your purchase budget" detail="Recommendations account for stock on hand and forecast demand in the next 7 days."/><form className="budget-form" onSubmit={submit}><label>Budget (₹)<input type="number" required min="0" max="10000" step=".01" value={budget} onChange={(event)=>setBudget(event.target.value)}/></label><button className="primary" disabled={busy}><Icon name="planner"/> Generate purchase plan</button></form><div className="actions presets">{[500,1000,2000].map((preset)=><button type="button" key={preset} className={`badge ${Number(budget)===preset?"mint":"neutral"}`} onClick={()=>setBudget(String(preset))}>{money(preset*100)}</button>)}</div></section>
-    {result&&<section className="panel"><PanelHead title="Recommended order" detail={`Budget used for this plan: ${money(result.budgetPaise)}`} action={<Badge tone={result.status==="OPTIMAL"?"mint":"amber"}>{result.status==="OPTIMAL"?"Optimal":result.status==="FEASIBLE"?"Feasible · best found":result.status.toLowerCase().replaceAll("_"," ")}</Badge>}/>
+    {result&&<section className="panel"><PanelHead title="Recommended order" detail={`Budget used for this plan: ${money(result.budgetPaise)}`} action={<PlanStatus result={result}/>}/>
       {order?<><div className="plan-metrics"><div><small>Order total</small><strong>{money(order.spendPaise)}</strong></div><div><small>Budget remaining</small><strong>{money(result.budgetPaise-order.spendPaise)}</strong></div><div><small>Modeled contribution</small><strong>{money(order.contributionPaise)}</strong></div><div><small>Uncovered demand</small><strong>{order.uncoveredUnits} units</strong></div></div>
       {order.lines.some((line)=>line.packs>0)?<div className="table-scroll"><table><thead><tr><th>Product</th><th>Supplier packs</th><th>Shortfall covered</th><th>Pack surplus</th></tr></thead><tbody>{order.lines.filter((line)=>line.packs>0).map((line)=>{const product=store.products.find((item)=>item.sku===line.sku);return <tr key={line.sku}><th scope="row">{product?.label??line.sku}</th><td>{line.packs}</td><td>{line.coveredUnits} units</td><td>{product?Math.max(0,line.packs*product.packUnits-line.coveredUnits):"—"}</td></tr>;})}</tbody></table></div>:<p>No packs are recommended under these conditions.</p>}
       {result.status==="FEASIBLE"&&<p>{result.primaryOptimal&&!result.tieBreakComplete?"The contribution objective was proved optimal. The time limit stopped the remaining tie-break.":"A valid plan was found before the time limit. Optimality was not proved."}</p>}
       {result.greedyBaseline&&<p className="planner-note">The greedy comparison modeled {money(result.greedyBaseline.contributionPaise)} at {money(result.greedyBaseline.spendPaise)} spend. Both results are projections based on synthetic sales.</p>}</>:<p>The solver returned no purchase recommendation. Adjust the budget or try again.</p>}
     </section>}
+    <BudgetComparison comparison={comparison} busy={busy} compare={compare} reconnect={reconnect}/>
   </>;
 }
 
@@ -144,6 +207,7 @@ export function Workspace({revision}:{revision?:string}) {
   const [draft,setDraft]=useState<Invoice>();
   const [saved,setSaved]=useState(false);
   const [plan,setPlan]=useState<Plan>();
+  const [comparison,setComparison]=useState<Comparison>();
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState<{text:string;error?:boolean}>();
   const lock=useRef(false);
@@ -175,7 +239,7 @@ export function Workspace({revision}:{revision?:string}) {
   },[attempt]);
 
   function open(next:Page) {setPage(next);setNotice(undefined);window.scrollTo(0,0);}
-  function reconnect() {setPhase("loading");setNotice(undefined);setAttempt((current)=>current+1);}
+  function reconnect() {setPhase("loading");setNotice(undefined);setPlan(undefined);setComparison(undefined);setAttempt((current)=>current+1);}
   async function run(action:()=>Promise<void>) {
     if(lock.current) return;
     lock.current=true;setBusy(true);setNotice(undefined);
@@ -207,6 +271,7 @@ export function Workspace({revision}:{revision?:string}) {
   }
   async function refreshAfterWrite(message:string) {
     setPlan(undefined);
+    setComparison(undefined);
     try {setStore(await request<Store>("/dashboard"));setNotice({text:message});}
     catch {setNotice({text:`${message} Reconnect to reload inventory.`,error:true});}
   }
@@ -215,7 +280,25 @@ export function Workspace({revision}:{revision?:string}) {
     void run(async()=>{const result=await write<{status:string}>(`/invoices/${encodeURIComponent(draft.id)}/confirm`,{expectedVersion:draft.version});setDraft({...draft,status:result.status});setSaved(false);await refreshAfterWrite("Invoice posted.");});
   }
   function record(sku:string,quantity:number) {void run(async()=>{await write("/sales",{lines:[{sku,quantity}]});await refreshAfterWrite(`${quantity} ${quantity===1?"unit":"units"} sold.`);});}
-  function optimize(budgetPaise:number) {void run(async()=>{setPlan(await request<Plan>("/purchase-plans",{method:"POST",body:JSON.stringify({budgetPaise})},session?.csrfToken));});}
+  function getPurchasePlan(budgetPaise:number) {
+    return request<Plan>("/purchase-plans",{method:"POST",body:JSON.stringify({budgetPaise})},session?.csrfToken);
+  }
+  function optimize(budgetPaise:number) {void run(async()=>{setPlan(await getPurchasePlan(budgetPaise));});}
+  function compareBudgets(budgets: BudgetPair) {
+    void run(async () => {
+      setComparison({budgets});
+      async function fetchOutcome(budget: number): Promise<BudgetOutcome> {
+        try { return {result: await getPurchasePlan(budget)}; }
+        catch (error) {
+          const reconnect = error instanceof ApiError && (error.status === 401 || error.status === 403);
+          return {error: reconnect ? "The session could not authorize this plan." : explain(error), reconnect};
+        }
+      }
+      const first = await fetchOutcome(budgets[0]);
+      const second = budgets[0] === budgets[1] ? first : await fetchOutcome(budgets[1]);
+      setComparison({budgets, outcomes:[first, second]});
+    });
+  }
 
   return <div className="workspace"><a className="skip" href="#content">Skip to content</a>
     <aside className="sidebar"><div className="brand"><span className="tile brand-mark"><Icon name="shop"/></span><strong>Kirana<span>IQ</span></strong></div><nav aria-label="Workspace">{nav.map((item)=><button key={item.key} aria-current={page===item.key?"page":undefined} className={page===item.key?"active":""} onClick={()=>open(item.key)}><Icon name={item.icon}/>{item.label}</button>)}</nav><div className="store-name"><span className="tile"><Icon name="shop"/></span><div><strong>Sample Kirana</strong><small>Demo workspace</small></div></div></aside>
@@ -225,7 +308,7 @@ export function Workspace({revision}:{revision?:string}) {
         {page==="overview"&&<Overview store={store} open={open}/>}
         {page==="inventory"&&<Inventory store={store} busy={busy} sale={record}/>}
         {page==="invoices"&&<InvoicePage key={`${draft?.id??"start"}:${draft?.version??0}`} store={store} draft={draft} busy={busy} saved={saved} load={loadInvoice} review={saveInvoice} confirm={postInvoice} edit={()=>setSaved(false)} open={open}/>}
-        {page==="planner"&&<Planner store={store} result={plan} busy={busy} solve={optimize}/>}
+        {page==="planner"&&<Planner store={store} result={plan} busy={busy} solve={optimize} comparison={comparison} compare={compareBudgets} reconnect={reconnect}/>}
       </>}
       {(revision||apiRevision)&&<footer>Deployment <span title={revision}>{revision?.slice(0,7)??"local"}</span> · API <span title={apiRevision}>{apiRevision?.slice(0,7)??"pending"}</span></footer>}
     </main></div></div>;
